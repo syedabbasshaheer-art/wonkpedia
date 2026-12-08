@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wonkpedia</title><meta name="description" content="Wonkpedia is an evolving atlas of the subjects I find interesting: maps and libraries across LLMs and agents, design and technology, and strategy and companies."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%2317181c%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%2317181c%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:root{--ink:#17181c;--ink2:#454953;--ink3:#6a6e78;--ui:"Inter",system-ui,sans-serif;--pad:clamp(18px,3vw,44px)}
+html{scroll-behavior:smooth}body{font:400 17px/26px var(--ui);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.tile{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 72%,#fff),var(--k));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.14),0 2px 0 color-mix(in srgb,var(--k) 60%,#000)}
+/* FIRST SCREEN: the personal header, then the neurons map as approved, filling the rest of the screen */
+.hero{min-height:100vh;display:flex;flex-direction:column;padding:34px var(--pad) 88px}
+.mk{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--ui)}.mk i{width:26px;height:26px;border-radius:50%;background:#17181c;box-shadow:inset 0 0 0 6px #17181c,inset 0 0 0 9px #fff}
+.hero h1{margin-top:22px;font:650 clamp(32px,3.4vw,58px)/1.08 var(--ui);letter-spacing:-.035em}
+.hero .sub{margin-top:14px;font:400 clamp(18px,1.5vw,23px)/1.45 var(--ui);color:var(--ink2)}
+.sub .sj{font-weight:650}.sj{color:var(--k);text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em;text-decoration-color:color-mix(in srgb,var(--k) 35%,transparent)}
+.act{margin-top:18px;font:600 15px/1 var(--ui);color:var(--ink3)}
+.mapwrap{position:relative;flex:1;min-height:520px}#nc{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* SCENES below: words are a direction, the visual takes the space; nothing is boxed */
+.scene{padding:12vh 0 4vh}
+.say{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end}
+.kick{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:700 14px/1 var(--ui);color:var(--k)}
+.say h2{font:650 clamp(36px,4.4vw,76px)/1.02 var(--ui);letter-spacing:-.04em}
+.say p{grid-column:1;font:400 clamp(18px,1.4vw,22px)/1.45 var(--ui);color:var(--ink2);margin-top:8px}
+.open{grid-column:2;grid-row:2/4;align-self:end;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,#2e3037,#121316);color:#fff;font:700 15px/1 var(--ui);box-shadow:0 2px 0 #000,0 14px 22px -10px rgba(0,0,0,.5);white-space:nowrap;transition:transform .15s}
+.open:hover{transform:translateY(-2px)}.open::after{content:"›";color:#ffb59a;font:700 19px/1 var(--ui)}
+.rows{margin-top:6vh;display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:clamp(150px,14vw,230px) minmax(0,1fr);align-items:center}
+.rl{padding-left:var(--pad);padding-right:14px}.rl b{display:block;font:700 19px/1.2 var(--ui);letter-spacing:-.01em}.rl span{display:block;margin-top:5px;font:500 14.5px/1 var(--ui);color:var(--ink3)}
+.lane{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.belt{display:flex;gap:14px;width:max-content;animation:belt var(--dur,70s) linear infinite}.belt.rev{animation-direction:reverse}.lane:hover .belt{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.ph{flex:none;width:var(--w,260px)}.ph img{display:block;width:100%;aspect-ratio:var(--ar,11/7);object-fit:cover;border-radius:14px;box-shadow:0 18px 30px -18px rgba(12,18,40,.55)}
+.ph i{display:block;margin-top:9px;font:600 14.5px/1.3 var(--ui);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph i small{font:500 13px/1 var(--ui);color:var(--ink3);margin-left:6px}
+.tl{margin-top:5vh}.track{position:relative;padding-top:28px}.track::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 30%,#fff))}
+.rel{flex:none;width:300px;position:relative}.rel::before{content:"";position:absolute;left:0;top:-22px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--k)}
+.rel time{font:700 14px/1 var(--ui)}.rel em{font:600 13px/1 var(--ui);font-style:normal;color:var(--k);margin-left:8px}.rel p{margin-top:7px;font:400 14.5px/1.4 var(--ui);color:var(--ink2)}
+.film{margin-top:6vh;position:relative;height:min(78vh,860px);overflow:hidden;background:#eef0f5}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:center;padding:0 var(--pad)}
+.split .say{padding:0;grid-template-columns:1fr}.split .open{grid-column:1;grid-row:auto;justify-self:start;margin-top:22px}
+.shot{position:relative;width:100%;max-width:960px;justify-self:end;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:#eef0f5;box-shadow:0 30px 60px -28px rgba(10,14,30,.6),0 0 0 1px rgba(0,0,0,.06)}
+.shot video,.shot>img{display:block;width:100%;height:100%;object-fit:contain}
+.shot .fr{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top;opacity:0;transition:opacity .7s}.shot .fr.on{opacity:1}
+.shot .pg{position:absolute;left:0;top:0;width:100%;height:auto;animation:pg 30s ease-in-out infinite alternate}.shot:hover .pg{animation-play-state:paused}
+@keyframes pg{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-66.6%)}}
+.tabs{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.tabs button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;border-radius:14px;text-align:left;font:600 16.5px/1.2 var(--ui);color:#c9ccd4;transition:background .2s,color .2s}
+.tabs button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2c2e35;font:700 13px/1 var(--ui);color:#fff}
+.tabs button[aria-pressed=true]{background:#24262d;color:#fff}.tabs button[aria-pressed=true] b{background:var(--k)}
+.mrow{margin-top:6vh}
+.disc{margin-top:18px;padding-left:14px;border-left:3px solid var(--k,#cf8a5e);font:400 14.5px/1.5 var(--ui);color:#9a9ea8}.split .disc{--k:#cf8a5e}
+.fin{background:#121317;color:#fff;margin-top:12vh;padding-bottom:6vh}.fin .scene{padding-top:10vh}.fin .say p{color:#c9ccd4}.fin .film{background:#1d1f25}
+.fin .open{background:#fff;color:#111;box-shadow:0 2px 0 rgba(255,255,255,.3),0 14px 22px -10px rgba(0,0,0,.6)}.fin .open::after{color:#e2632f}
+.finhead{padding:12vh var(--pad) 0;display:flex;align-items:center;gap:14px}.finhead h2{font:650 clamp(28px,2.6vw,42px)/1 var(--ui);letter-spacing:-.03em}.finhead p{font:400 19px/1.4 var(--ui);color:#c9ccd4;margin-left:8px}
+.all{padding:12vh var(--pad) 6vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.all h3{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--ui);margin-bottom:14px}.all a{display:block;padding:8px 0;font:600 17px/1.3 var(--ui)}.all a i{display:block;font:400 14.5px/1.4 var(--ui);font-style:normal;color:var(--ink3);margin-top:3px}
+.foot{padding:0 var(--pad) 140px;color:var(--ink3);font:400 15px/1.5 var(--ui)}.foot a{color:var(--ink);font-weight:600}
+/* BOTTOM BAR: one floating dark pill, as on raksha.design and the owner's own site */
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(22,23,27,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 36px -12px rgba(0,0,0,.6)}
+.bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:#c9ccd4;font:600 15px/1 var(--ui);white-space:nowrap;transition:background .2s,color .2s}
+.bar a:hover{color:#fff}.bar a[aria-current="true"]{background:#fff;color:#111}.bar a i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.bar .ml{display:none}.bar .sep{width:1px;height:24px;background:rgba(255,255,255,.14);margin:0 4px}.bar .ic{width:44px;padding:0;justify-content:center}
+.mail{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(14,15,19,.42);opacity:0;pointer-events:none;transition:opacity .2s}
+.mail.on{opacity:1;pointer-events:auto}
+.mail form{width:min(560px,100%);background:#fff;border-radius:22px;padding:26px 26px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);transform:translateY(12px);transition:transform .2s}.mail.on form{transform:none}
+.mail h3{font:700 24px/1.15 var(--ui);letter-spacing:-.02em}.mail .to{margin-top:6px;font:400 15.5px/1.4 var(--ui);color:var(--ink2)}.mail .to b{color:var(--ink);font-weight:600}
+.mail label{display:block;margin-top:16px;font:600 14px/1 var(--ui)}.mail label span{font-weight:400;color:var(--ink3);margin-left:6px}
+.mail input,.mail textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;border:0;border-radius:12px;background:#f1f2f6;font:400 16px/1.4 var(--ui);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mail input:focus,.mail textarea:focus{outline:none;box-shadow:inset 0 0 0 2px #17181c;background:#fff}
+.mail textarea{min-height:150px;resize:vertical}.mail .cnt{float:right;font:500 13px/1 var(--ui);color:var(--ink3);margin-top:7px}
+.mail .hp{position:absolute;left:-9999px}
+.mail .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;clear:both}
+.mail .acts button{min-height:46px;padding:0 22px;border-radius:999px;font:700 15px/1 var(--ui)}.mail .x{background:#eceef3;color:var(--ink)}
+.mail .go{background:linear-gradient(180deg,#2e3037,#121316);color:#fff;box-shadow:0 2px 0 #000}.mail .go:disabled{opacity:.6}
+.mail .msg{margin-top:12px;font:500 14.5px/1.4 var(--ui);color:var(--ink2)}.mail .msg a{color:var(--ink);font-weight:600;text-decoration:underline}
+@media (max-width:860px){.mail{place-items:end center;padding:0}.mail form{border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.say{grid-template-columns:1fr}.open{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}
+ .row{grid-template-columns:1fr;gap:10px}.rl{padding-right:var(--pad)}.rl b,.rl span{display:inline}.rl span{margin-left:8px}.ph{--w:200px}.rel{width:240px}.film{height:56vh}.all{grid-template-columns:1fr}.finhead{flex-wrap:wrap}.split{grid-template-columns:1fr;gap:28px}.shot{justify-self:stretch}
+ .mapwrap{min-height:640px}
+ /* phone bar, after the Claude guide's: icon over label, the current tab filled */
+ .bar{gap:2px;padding:5px;bottom:12px}.bar .sep{display:none}.bar a[data-s=all]{display:none}
+ .bar a{flex-direction:column;justify-content:center;gap:4px;min-height:54px;min-width:62px;padding:0 8px;font-size:12px;border-radius:20px}
+ .bar a .tx{display:block}.bar a .mi{order:-1}.bar a.f i{display:block;width:12px;height:12px}.bar a.ic{min-width:58px}.bar .ml{display:block}
+ /* phone rows, after TypeSafe's reel: one picture per swipe, snapping, no drift */
+ .lane{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;mask-image:none;-webkit-mask-image:none;padding:0 var(--pad)}.lane::-webkit-scrollbar{display:none}
+ .belt{animation:none}.belt>*:nth-child(n+15){display:none}.ph{--w:78vw;scroll-snap-align:center}.rel{width:76vw;scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.belt,.shot .pg{animation:none}}
+</style></head><body>
+<script src="ia.js"></script><script src="scenes.js"></script>
+<script>
+// The front page's own structure (owner, 8 Dec): Product holds Claude and the design library, GitHub holds TypeSafe and motion graphics, Fintech holds wealth tech and company studies
+F.splice(0,F.length,{id:'ai',name:'Product',k:'#8377c4',kb:'#eeebf8'},{id:'de',name:'GitHub',k:'#5c9e83',kb:'#e3f1ea'},{id:'fi',name:'Fintech',k:'#cf8a5e',kb:'#f9ebe1'});
+IC.ai='<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/>';
+IC.de='<circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.7v8.6M18 10.2c0 4-6 3.5-11 6.5"/>';
+L.splice(0,L.length,
+ {f:'ai',id:'claude',name:'Claude',full:'The Starred Guide to Claude',leaves:['Articles','Releases','Apps'],line:'Every article, app and release about Claude, rated and filed.',href:'https://claude.wonkpedia.com'},
+ {f:'ai',id:'design',name:'Design library',full:'Design library',leaves:['Systems','Screens','Components','Colour'],line:'Page systems, screens and colour after Apple, Airbnb and Meta.',href:'https://design.wonkpedia.com'},
+ {f:'de',id:'motion',name:'Motion graphics',full:'Motion graphics',leaves:['Explainers','Promos','Reels','Maths','UI motion','Editing'],line:'713 projects that make motion graphics and video with Claude.',href:'https://motion.wonkpedia.com'},
+ {f:'de',id:'typesafe',name:'TypeSafe',full:'TypeSafe projects',leaves:['Code','Agents','Games','Research','Creative'],line:'2,453 projects built with TypeSafe, sorted by field.',href:'https://typesafe.wonkpedia.com'},
+ {f:'fi',id:'wealth',name:'Wealth tech',full:'Wealth Tech Library',leaves:['Broking','Mutual funds','Wealth','Payments','Regulation'],line:"166 stories from The Ken on broking, funds and wealth in India.",href:'https://wealthtech.wonkpedia.com'},
+ {f:'fi',id:'companies',name:'Companies',full:'Companies',leaves:['The story','Positioning','Proposition','Experience'],line:'PhonePe Invest, studied in four parts.',href:'https://phonepe.wonkpedia.com'});
+</script>
+<section class="hero" id="top"><span class="mk"><i></i>Wonkpedia</span><h1 id="h1"></h1><p class="sub" id="sub"></p><p class="act">Start anywhere. Follow the connections.</p><div class="mapwrap"><canvas id="nc" aria-label="How Wonkpedia is organised, as a network"></canvas></div></section>
+<main id="scenes"></main>
+<section class="all" id="all"></section>
+<p class="foot">Write to me at <a href="#write" data-mail>hello@wonkpedia.com</a>.</p>
+<div class="mail" id="mail" role="dialog" aria-modal="true" aria-labelledby="mailh"><form novalidate>
+<h3 id="mailh">Write to me</h3><p class="to">Your note goes to <b>hello@wonkpedia.com</b>, and I read every one.</p>
+<label for="m-from">Your email<span>if you would like a reply</span></label><input id="m-from" type="email" maxlength="254" autocomplete="email" inputmode="email">
+<label for="m-sub">Subject</label><input id="m-sub" maxlength="120" required>
+<label for="m-body">Message<span class="cnt" id="m-cnt">0 / 2,000</span></label><textarea id="m-body" maxlength="2000" required></textarea>
+<input class="hp" id="m-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="msg" id="m-msg" hidden></p>
+<div class="acts"><button type="button" class="x" data-close>Cancel</button><button type="submit" class="go">Send</button></div></form></div>
+<nav class="bar" id="bar" aria-label="Sections"></nav>
+<script>
+const fmt=n=>n.toLocaleString('en-US'),kOf=id=>fieldOf(id).k,dbl=a=>a.concat(a),esc=s=>s.replace(/"/g,'&quot;');
+// The header, as the owner set it: Wonkpedia is the subject, and each subject is written in its field's colour on the map below
+const sj=(t,id)=>`<span class="sj" style="--k:${fieldOf(id).k}">${t}</span>`;
+document.getElementById('h1').textContent='Wonkpedia is an evolving atlas of the subjects I find interesting.';
+document.getElementById('sub').innerHTML=`A collection of maps and libraries across ${sj('LLMs and agents','ai')}, ${sj('design and technology','de')}, and ${sj('strategy and companies','fi')}. It is my attempt to build the kind of resource that makes a subject easier to understand, explore and connect.`;
+// the neurons map, exactly as approved; a click on a field or library scrolls to its scene
+const cv=document.getElementById('nc'),cx=cv.getContext('2d');let W,H,N=[],E=[],hov=null,t0=performance.now();
+const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'};
+function build(){const dpr=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);N=[];E=[];
+ const narrow=W<860,ox=W/2,oy=H/2,rx=narrow?W*.2:W*.17,ry=narrow?H*.23:H*.21;const root={x:ox,y:oy,r:30,lab:'Wonkpedia',k:'#17181c',kind:'root',ph:0};N.push(root);
+ F.forEach((f,fi)=>{const a=-Math.PI/2+fi*2*Math.PI/3,fn={x:ox+Math.cos(a)*rx,y:oy+Math.sin(a)*ry,r:20,lab:f.name,k:f.k,kind:'f',f:f.id,ph:fi*2};N.push(fn);E.push([root,fn,f.k]);
+  L.filter(l=>l.f===f.id).forEach((l,li)=>{const b=a+(li?0.42:-0.42),ln={x:ox+Math.cos(b)*rx*2.05,y:oy+Math.sin(b)*ry*(narrow?1.6:1.75),r:13,lab:l.name,k:f.k,kind:'l',f:f.id,l:l.id,ph:fi*2+li};N.push(ln);E.push([fn,ln,f.k]);
+   l.leaves.forEach((t,ti)=>{const c=b+(ti-(l.leaves.length-1)/2)*0.34,lf={x:ln.x+Math.cos(c)*(narrow?40:96),y:ln.y+Math.sin(c)*(narrow?44:70),r:4.5,lab:t,k:f.k,kind:'v',f:f.id,l:l.id,ph:ti+li*3};N.push(lf);E.push([ln,lf,f.k])})})});
+ const dn=N.find(n=>n.l==='design'&&n.kind==='l'),mn=N.find(n=>n.l==='motion'&&n.kind==='l');if(dn&&mn)E.push([dn,mn,'#7d8290','x'])}
+// keeps a label inside the canvas on narrow screens without moving its node
+function ft(tx,x,y){const w=cx.measureText(tx).width,al=cx.textAlign,l=al==='left'?x:al==='right'?x-w:x-w/2,d=Math.max(0,4-l)-Math.max(0,l+w-(W-4));cx.fillText(tx,x+d,y)}
+function pos(n,t){return[n.x+Math.sin(t*0.6+n.ph)*(n.kind==='root'?0:3),n.y+Math.cos(t*0.5+n.ph*1.3)*(n.kind==='root'?0:3)]}
+function draw(now){const t=(now-t0)/1000,grow=Math.min(1,t/2.2);cx.clearRect(0,0,W,H);const on=n=>!hov||n.kind==='root'||(n.f===hov.f&&(!hov.l||!n.l||n.l===hov.l));
+ E.forEach(([a,b,k,x],i)=>{const p=pos(a,t),q=pos(b,t);if(x){if(grow<1)return;const mx=(p[0]+q[0])/2+(q[1]-p[1])*.18,my=(p[1]+q[1])/2-(q[0]-p[0])*.18;cx.setLineDash([6,6]);cx.lineDashOffset=-t*12;cx.strokeStyle=hex(k,!hov||hov.l==='design'||hov.l==='motion'?.7:.12);cx.lineWidth=2;cx.beginPath();cx.moveTo(p[0],p[1]);cx.quadraticCurveTo(mx,my,q[0],q[1]);cx.stroke();cx.setLineDash([]);return}const g=Math.max(0,Math.min(1,grow*3-(b.kind==='v'?2:b.kind==='l'?1:0)));if(!g)return;const ex=p[0]+(q[0]-p[0])*g,ey=p[1]+(q[1]-p[1])*g;
+  cx.strokeStyle=hex(k,on(b)?(b.kind==='v'?.35:.6):.08);cx.lineWidth=b.kind==='v'?1.2:b.kind==='l'?2.2:3;cx.beginPath();cx.moveTo(p[0],p[1]);const mx=(p[0]+ex)/2+(ey-p[1])*.12,my=(p[1]+ey)/2-(ex-p[0])*.12;cx.quadraticCurveTo(mx,my,ex,ey);cx.stroke();
+  if(g===1&&b.kind!=='v'){const s=((t*0.35+i*0.13)%1),u=1-s,sx=u*u*p[0]+2*u*s*mx+s*s*q[0],sy=u*u*p[1]+2*u*s*my+s*s*q[1];cx.fillStyle=hex(k,on(b)?.95:.15);cx.beginPath();cx.arc(sx,sy,3,0,7);cx.fill()}});
+ N.forEach(n=>{const g=n.kind==='root'?1:Math.max(0,Math.min(1,grow*3-(n.kind==='v'?2.2:n.kind==='l'?1.2:0.3)));if(!g)return;const [x,y]=pos(n,t),a=on(n)?1:.18;cx.globalAlpha=a*g;
+  if(n.kind!=='v'){cx.fillStyle=hex(n.k,.16);cx.beginPath();cx.arc(x,y,n.r*1.9,0,7);cx.fill()}
+  cx.fillStyle=n.k;cx.beginPath();cx.arc(x,y,n.r*(n===hov?1.15:1),0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(x-n.r*.3,y-n.r*.35,n.r*.4,0,7);cx.fill();
+  cx.textAlign='center';if(n.kind==='root'){cx.fillStyle='#fff';cx.font='700 12px Inter, sans-serif';cx.fillText('W',x,y+4);cx.fillStyle='#17181c';cx.font='700 17px Inter, sans-serif';ft(n.lab,x,y+n.r+22)}
+  else if(n.kind==='f'){cx.fillStyle='#17181c';cx.font='700 17px Inter, sans-serif';ft(n.lab,x,W<860&&n.y<H/2?y+n.r+26:y-n.r-14)}
+  else if(n.kind==='l'){cx.fillStyle='#17181c';cx.font='700 14.5px Inter, sans-serif';ft(n.lab,x,y+n.r+19)}
+  else{cx.fillStyle='#454953';cx.font='600 12px Inter, sans-serif';const [px,py]=pos(N.find(m=>m.l===n.l&&m.kind==='l'),t),dx=x-px,dy=y-py,d=Math.hypot(dx,dy)||1;cx.textAlign=dx>8?'left':dx<-8?'right':'center';ft(n.lab,x+dx/d*12,y+dy/d*12+4)}
+  cx.globalAlpha=1});requestAnimationFrame(draw)}
+build();addEventListener('resize',build);requestAnimationFrame(draw);
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,t=(performance.now()-t0)/1000;hov=N.find(n=>(n.kind==='f'||n.kind==='l')&&Math.hypot(pos(n,t)[0]-x,pos(n,t)[1]-y)<n.r+16)||null;cv.style.cursor=hov?'pointer':'default'});
+cv.addEventListener('pointerleave',()=>hov=null);
+cv.addEventListener('click',()=>{if(!hov)return;document.getElementById(hov.l?'l-'+hov.l:'f-'+hov.f).scrollIntoView({behavior:'smooth',block:'start'})});
+// the scenes
+const say=(f,kick,h,p,href)=>`<div class="say"><span class="kick" style="--k:${kOf(f)}">${tile(f,20)}${kick}</span><h2>${h}</h2><p>${p}</p><a class="open" href="${href}">Open</a></div>`;
+const row=(label,count,items,rev,dur)=>`<div class="row"><div class="rl"><b>${label}</b><span>${count}</span></div><div class="lane"><div class="belt${rev?' rev':''}" style="--dur:${dur}s">${dbl(items).join('')}</div></div></div>`;
+const clRows=CL.streams.map((st,i)=>row(st.g,fmt(st.c)+(i==2?' apps':' articles'),st.items.map(it=>`<a class="ph" href="https://claude.wonkpedia.com" style="--w:270px"><img loading="lazy" src="media/cl/${it.f}.jpg" alt=""><i>${it.n}<small>${it.c}</small></i></a>`),i%2,80+i*12)).join('');
+const relRow=`<div class="row tl" style="--k:${kOf('ai')}"><div class="rl"><b>Releases</b><span>Every change, dated</span></div><div class="lane track"><div class="belt" style="--dur:140s">${dbl(CL.rel.map(r=>`<div class="rel"><time>${new Date(r.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</time><em>${r.s}</em><p>${r.t}</p></div>`)).join('')}</div></div></div>`;
+const TSF=[['devtools','Code',842],['agentinfra','Agents',533],['games','Games',184],['research','Research',86],['creative','Creative',56]];
+const tsRows=TSF.map(([key,lab,n],i)=>row(lab,fmt(n)+' projects',TS[key].map(it=>`<a class="ph" href="https://typesafe.wonkpedia.com" style="--w:250px;--ar:40/21" title="${esc(it.title)}"><img loading="lazy" src="media/ts/${it.t}.jpg" alt=""></a>`),i%2,60+i*8)).join('');
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+const deRow=(lab,key,rev,dur)=>row(lab,fmt(DE[key].length)+' designs',DE[key].map(it=>`<a class="ph" href="https://design.wonkpedia.com" style="--w:300px;--ar:16/10"><img loading="lazy" src="media/de/${it.t}.jpg" alt=""><i>${it.n}<small>${cap(it.fam)}</small></i></a>`),rev,dur);
+const S=(id,inner,cls)=>`<section class="scene${cls?' '+cls:''}" id="l-${id}">${inner}</section>`;
+const PPT=['The story','Positioning','Proposition','Experience'];
+document.getElementById('scenes').innerHTML=
+ `<div id="f-ai"></div>`+
+ S('claude',say('ai','Product','The Starred Guide to Claude','4,141 articles, apps and releases about Claude, each one rated and filed under the platform, agents or the apps marketplace.','https://claude.wonkpedia.com')+`<div class="rows">${clRows}${relRow}</div>`)+
+ S('design',say('ai','Product','Design library','Page systems and screens drawn after Apple, Airbnb and Meta, each one a working page. One click copies a design.','https://design.wonkpedia.com')+`<div class="rows">${deRow('Page systems','systems',0,90)}${deRow('Screens','screens',1,120)}</div>`)+
+ `<div id="f-de"></div>`+
+ S('typesafe',say('de','GitHub','TypeSafe projects','2,453 projects people have built with TypeSafe, sorted by the field each one serves, from code review to games.','https://typesafe.wonkpedia.com')+`<div class="rows">${tsRows}</div>`)+
+ S('motion',`<div class="split">${say('de','GitHub','Motion graphics','713 open-source projects that make motion graphics and video with Claude, from explainers to social reels.','https://motion.wonkpedia.com')}<div class="shot"><video muted loop playsinline autoplay preload="metadata" poster="media/motion.jpg" src="media/motion.mp4"></video></div></div><div class="rows mrow">${row('Projects','713 in six groups',MO.map(it=>`<a class="ph" href="https://motion.wonkpedia.com" style="--w:250px;--ar:40/21" title="${esc(it.title)}"><img loading="lazy" src="media/mo/${it.t}.jpg" alt=""></a>`),0,50)}</div>`)+
+ `<div class="fin" id="f-fi"><div class="finhead">${tile('fi',26)}<h2>Fintech</h2></div>`+
+ S('companies',`<div class="split" style="--k:${kOf('fi')}"><div>${say('fi','Fintech','Companies',"A study of PhonePe Invest in four parts.",'https://phonepe.wonkpedia.com')}<div class="tabs" id="ppt">${PPT.map((t,i)=>`<button data-i="${i}" aria-pressed="${!i}"><b>${i?i:'·'}</b>${t}</button>`).join('')}</div></div><a class="shot" href="https://phonepe.wonkpedia.com" id="pps" style="aspect-ratio:1440/820">${PPT.map((t,i)=>`<img class="fr${i?'':' on'}" src="media/pp/${i}.jpg" alt="${t}, from the PhonePe study">`).join('')}</a></div>`)+
+ S('wealth',`<div class="split"><div>${say('fi','Fintech','Wealth tech','166 stories from The Ken on broking, mutual funds, wealth and payments in India, filtered by company and theme.','https://wealthtech.wonkpedia.com')}<p class="disc">This is a reskin of The Ken. Nothing is reproduced here: every story opens on The Ken's own site, and the headlines and pictures belong to The Ken.</p></div><a class="shot" href="https://wealthtech.wonkpedia.com"><img class="pg" src="media/wt.jpg" alt="The Wealth Tech Library page"></a></div>`)+`</div>`;
+// the PhonePe tabs turn on their own every four seconds; a tap picks one and stops the turning
+{let cur=0,auto=setInterval(()=>show((cur+1)%4),4000);const btns=[...document.querySelectorAll('#ppt button')],frs=[...document.querySelectorAll('#pps .fr')];
+ function show(i){cur=i;btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));frs.forEach((f,j)=>f.classList.toggle('on',j===i))}
+ btns.forEach(b=>b.addEventListener('click',()=>{clearInterval(auto);show(+b.dataset.i)}))}
+document.getElementById('all').innerHTML=F.map(f=>`<div style="--k:${f.k}"><h3>${tile(f.id)}${f.name}</h3>${L.filter(l=>l.f===f.id).map(l=>`<a href="${l.href}">${l.full}<i>${l.line}</i></a>`).join('')}</div>`).join('');
+// the bottom bar, with the current section marked as you scroll
+const bar=document.getElementById('bar');
+bar.innerHTML=`<a href="#top" data-s="top"><span class="tx">Map</span><svg class="mi" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.3 7l3.6 3M17.7 7l-3.6 3M12 15v3"/></svg></a><span class="sep"></span>`+F.map(f=>`<a class="f" href="#f-${f.id}" data-s="f-${f.id}" style="--k:${f.k}"><i></i><span class="tx">${f.name}</span></a>`).join('')+`<span class="sep"></span><a href="#all" data-s="all"><span class="tx">Index</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h10"/></svg></a><a class="ic" href="#write" data-mail aria-label="Write to me"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span class="tx ml">Write</span></a>`;
+const marks=[['top',document.getElementById('top')],['f-ai',document.getElementById('l-claude')],['f-de',document.getElementById('l-typesafe')],['f-fi',document.getElementById('f-fi')],['all',document.getElementById('all')]];
+const mark=()=>{const y=innerHeight*.4;let cur='top';marks.forEach(([k,el])=>{if(el.getBoundingClientRect().top<y)cur=k});bar.querySelectorAll('a[data-s]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.s===cur)))};
+addEventListener('scroll',mark,{passive:true});mark();
+// Write to me: a subject and a message, sent through the owner's note service, which mails them on; the mail app is the fallback
+{const M=document.getElementById('mail'),f=M.querySelector('form'),from=f.querySelector('#m-from'),sub=f.querySelector('#m-sub'),body=f.querySelector('#m-body'),cnt=f.querySelector('#m-cnt'),msg=f.querySelector('#m-msg'),go=f.querySelector('.go');let last=null;
+ const open=e=>{e.preventDefault();last=document.activeElement;M.classList.add('on');setTimeout(()=>sub.focus(),60)},close=()=>{M.classList.remove('on');last&&last.focus()};
+ document.querySelectorAll('[data-mail]').forEach(a=>a.addEventListener('click',open));
+ M.addEventListener('click',e=>{if(e.target===M||e.target.closest('[data-close]'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))close()});
+ body.addEventListener('input',()=>cnt.textContent=fmt(body.value.length)+' / 2,000');
+ const say=h=>{msg.hidden=false;msg.innerHTML=h};
+ f.addEventListener('submit',e=>{e.preventDefault();const s=sub.value.trim(),t=body.value.trim(),r=from.value.trim();
+  if(!s){say('Please add a subject.');sub.focus();return}if(t.length<10){say('Please write a little more, at least a sentence.');body.focus();return}
+  if(r&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(r)){say('That email address does not look right.');from.focus();return}
+  go.disabled=true;go.textContent='Sending';
+  fetch('https://reactions.abbasshaheer.com/feedback?site=wonkpedia',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subject:s,text:t,email:r,page:location.pathname,website:f.querySelector('#m-hp').value})})
+   .then(x=>{if(!x.ok)throw 0;say('Thank you. Your note is on its way.');f.reset();cnt.textContent='0 / 2,000';go.textContent='Sent';setTimeout(()=>{close();go.disabled=false;go.textContent='Send';msg.hidden=true},1800)})
+   .catch(()=>{go.disabled=false;go.textContent='Send';say('That did not send. <a href="mailto:hello@wonkpedia.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(t)+'">Send it from your mail app instead</a>.')})})}
+</script></body></html>
