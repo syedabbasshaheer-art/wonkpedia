@@ -85,7 +85,7 @@ html{scroll-behavior:smooth}body{font:400 17px/26px var(--ui);color:var(--ink);b
  .lane.track{padding-top:30px}.phone-only{display:flex}#l-companies .shot,#l-companies .tabs,#l-wealth .shot{display:none}
  .belt{animation:none}.belt>*:nth-child(n+15){display:none}.ph{--w:78vw;scroll-snap-align:center}.rel{width:76vw;scroll-snap-align:start}
  /* 13 Dec: the motion film is a desktop recording, so the phone shows phone captures of the motion site instead */
- #l-motion .shot{display:none}
+ #l-motion .shot,#l-langchain .shot{display:none}
  /* 13 Dec: the map and its canvas are unchanged. The canvas already ends 58px below its last label, so the hero padding under it is trimmed from 88 to 30px:
     88px of white stays below the last label, which is the bottom bar (64px tall, 12px up) plus a 12px gap */
  .hero{padding-bottom:30px}
@@ -95,7 +95,7 @@ html{scroll-behavior:smooth}body{font:400 17px/26px var(--ui);color:var(--ink);b
  html.standalone .foot .inst{display:none}}
 @media (prefers-reduced-motion:reduce){.belt,.shot .pg{animation:none}}
 </style></head><body>
-<script src="ia.js"></script><script src="scenes.js"></script>
+<script src="ia.js"></script><script src="scenes.js"></script><script src="lc.js"></script>
 <script>
 // The front page's own structure (owner, 8 Dec): Product holds Claude and the design library, GitHub holds TypeSafe and motion graphics, Fintech holds wealth tech and company studies
 F.splice(0,F.length,{id:'ai',name:'Product',k:'#8377c4',kb:'#eeebf8'},{id:'de',name:'GitHub',k:'#5c9e83',kb:'#e3f1ea'},{id:'fi',name:'Fintech',k:'#cf8a5e',kb:'#f9ebe1'});
@@ -103,6 +103,7 @@ IC.ai='<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17
 IC.de='<circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.7v8.6M18 10.2c0 4-6 3.5-11 6.5"/>';
 L.splice(0,L.length,
  {f:'ai',id:'claude',name:'Claude',full:'The Starred Guide to Claude',leaves:['Articles','Releases','Apps'],line:'Every article, app and release about Claude, rated and filed.',href:'https://claude.wonkpedia.com'},
+ {f:'ai',id:'langchain',name:'LangChain',full:'The LangChain Guide',leaves:['Always-on','Deep agents','Building blocks','Other kinds'],line:'The LangChain blog, re-filed by topic.',href:'https://langchain.wonkpedia.com'},
  {f:'ai',id:'design',name:'Design library',full:'Design library',leaves:['Systems','Screens','Components','Colour'],line:'Page systems, screens and colour after Apple, Airbnb and Meta.',href:'https://design.wonkpedia.com'},
  {f:'de',id:'motion',name:'Motion graphics',full:'Motion graphics',leaves:['Explainers','Promos','Reels','Maths','UI motion','Editing'],line:'713 projects that make motion graphics and video with Claude.',href:'https://motion.wonkpedia.com'},
  {f:'de',id:'typesafe',name:'TypeSafe',full:'TypeSafe projects',leaves:['Code','Agents','Games','Research','Creative'],line:'2,453 projects built with TypeSafe, sorted by field.',href:'https://typesafe.wonkpedia.com'},
@@ -134,8 +135,8 @@ const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n
 function build(){const dpr=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);N=[];E=[];
  const narrow=W<860,ox=W/2,oy=H/2,rx=narrow?W*.2:W*.17,ry=narrow?H*.27:H*.21;const root={x:ox,y:oy,r:30,lab:'Wonkpedia',k:'#17181c',kind:'root',ph:0};N.push(root);
  F.forEach((f,fi)=>{const a=-Math.PI/2+fi*2*Math.PI/3,fn={x:ox+Math.cos(a)*rx,y:oy+Math.sin(a)*ry,r:20,lab:f.name,k:f.k,kind:'f',f:f.id,ph:fi*2};N.push(fn);E.push([root,fn,f.k]);
-  L.filter(l=>l.f===f.id).forEach((l,li)=>{const b=a+(li?0.42:-0.42),ln={x:ox+Math.cos(b)*rx*2.05,y:oy+Math.sin(b)*ry*(narrow?1.6:1.75),r:13,lab:l.name,k:f.k,kind:'l',f:f.id,l:l.id,ph:fi*2+li};N.push(ln);E.push([fn,ln,f.k]);
-   if(!narrow)l.leaves.forEach((t,ti)=>{const c=b+(ti-(l.leaves.length-1)/2)*0.34,lf={x:ln.x+Math.cos(c)*(narrow?40:96),y:ln.y+Math.sin(c)*(narrow?44:70),r:4.5,lab:t,k:f.k,kind:'v',f:f.id,l:l.id,ph:ti+li*3};N.push(lf);E.push([ln,lf,f.k])})})});
+  const LF=L.filter(l=>l.f===f.id);LF.forEach((l,li)=>{const b=a+(LF.length>2?(li-(LF.length-1)/2)*0.66:(li?0.42:-0.42)),mid=LF.length>2&&li===(LF.length-1)/2,ln={x:ox+Math.cos(b)*rx*2.05,y:oy+Math.sin(b)*ry*(narrow?1.6:mid?1.78:1.75),r:13,lab:l.name,k:f.k,kind:'l',f:f.id,l:l.id,ph:fi*2+li,side:mid};N.push(ln);E.push([fn,ln,f.k]);
+   if(!narrow)l.leaves.forEach((t,ti)=>{const c=b+(ti-(l.leaves.length-1)/2)*(mid?0.62:0.34),lf={x:ln.x+Math.cos(c)*(narrow?40:mid?110:96),y:ln.y+Math.sin(c)*(narrow?44:mid?44:70),r:4.5,lab:t,k:f.k,kind:'v',f:f.id,l:l.id,ph:ti+li*3};N.push(lf);E.push([ln,lf,f.k])})})});
  const dn=N.find(n=>n.l==='design'&&n.kind==='l'),mn=N.find(n=>n.l==='motion'&&n.kind==='l');if(dn&&mn)E.push([dn,mn,'#7d8290','x'])}
 // keeps a label inside the canvas on narrow screens without moving its node
 function ft(tx,x,y){const w=cx.measureText(tx).width,al=cx.textAlign,l=al==='left'?x:al==='right'?x-w:x-w/2,d=Math.max(0,4-l)-Math.max(0,l+w-(W-4));cx.fillText(tx,x+d,y)}
@@ -149,7 +150,7 @@ function draw(now){const t=(now-t0)/1000,grow=Math.min(1,t/2.2);cx.clearRect(0,0
   cx.fillStyle=n.k;cx.beginPath();cx.arc(x,y,n.r*(n===hov?1.15:1),0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(x-n.r*.3,y-n.r*.35,n.r*.4,0,7);cx.fill();
   cx.textAlign='center';if(n.kind==='root'){cx.fillStyle='#fff';cx.font='700 12px Inter, sans-serif';cx.fillText('W',x,y+4);cx.fillStyle='#17181c';cx.font='700 17px Inter, sans-serif';if(W<860){const ly=y-n.r-16,lw=cx.measureText(n.lab).width;cx.fillStyle='rgba(255,255,255,.92)';cx.fillRect(x-lw/2-6,ly-15,lw+12,21);cx.fillStyle='#17181c';cx.fillText(n.lab,x,ly)}else ft(n.lab,x,y+n.r+22)}
   else if(n.kind==='f'){cx.fillStyle='#17181c';cx.font='700 17px Inter, sans-serif';if(W<860){const dx=n.x-W/2,dy=n.y-H/2,d=Math.hypot(dx,dy)||1;if(dy<0)ft(n.lab,x,y+n.r+26);else ft(n.lab,x+dx/d*(n.r+34),y+dy/d*(n.r+30)+5)}else ft(n.lab,x,y-n.r-14)}
-  else if(n.kind==='l'){cx.fillStyle='#17181c';cx.font=(W<860?'700 15px':'700 14.5px')+' Inter, sans-serif';ft(n.lab,x,y+n.r+19)}
+  else if(n.kind==='l'){cx.fillStyle='#17181c';cx.font=(W<860?'700 15px':'700 14.5px')+' Inter, sans-serif';if(n.side){cx.textAlign='left';ft(n.lab,x+n.r+10,y+5)}else ft(n.lab,x,y+n.r+19)}
   else{cx.fillStyle='#454953';cx.font='600 12px Inter, sans-serif';const [px,py]=pos(N.find(m=>m.l===n.l&&m.kind==='l'),t),dx=x-px,dy=y-py,d=Math.hypot(dx,dy)||1;cx.textAlign=dx>8?'left':dx<-8?'right':'center';ft(n.lab,x+dx/d*12,y+dy/d*12+4)}
   cx.globalAlpha=1});requestAnimationFrame(draw)}
 build();addEventListener('resize',build);requestAnimationFrame(draw);
@@ -167,10 +168,12 @@ const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
 const deRow=(lab,key,rev,dur)=>row(lab,fmt(DE[key].length)+' designs',DE[key].map(it=>`<a class="ph" href="https://design.wonkpedia.com" style="--w:300px;--ar:16/10"><img loading="lazy" src="media/de/${it.t}.jpg" alt=""><i>${it.n}<small>${cap(it.fam)}</small></i></a>`),rev,dur);
 const S=(id,inner,cls)=>`<section class="scene${cls?' '+cls:''}" id="l-${id}">${inner}</section>`;
 const PH=matchMedia('(max-width:860px)');
+const lcRows=LCG.rows.map((st,i)=>row(st.g,fmt(st.c)+' posts',st.items.map(it=>`<a class="ph" href="${it.u}" style="--w:270px;--ar:270/150"><img loading="lazy" src="media/lc/${it.f}.jpg" alt=""><i>${it.n}<small>${it.t}, ${it.c}</small></i></a>`),i%2,70+i*12)).join('');
 const PPT=['The story','Positioning','Proposition','Experience'];
 document.getElementById('scenes').innerHTML=
  `<div id="f-ai"></div>`+
  S('claude',say('ai','Product','The Starred Guide to Claude','4,141 articles, apps and releases about Claude, each one rated and filed under the platform, agents or the apps marketplace.','https://claude.wonkpedia.com')+`<div class="rows">${clRows}${relRow}</div>`)+
+ S('langchain',`<div class="split">${say('ai','Product','The LangChain Guide',fmt(LCG.posts)+' posts from the LangChain blog, re-filed under '+LCG.topics+' topics. Each topic opens on the one post to read first, then its own areas, so always-on and deep agents can be learned in one pass.','https://langchain.wonkpedia.com')}<a class="shot" href="https://langchain.wonkpedia.com"><video muted loop playsinline autoplay preload="metadata" poster="media/langchain.jpg" ${PH.matches?'data-src':'src'}="media/langchain.mp4"></video></a></div><div class="rows phone-only">${row('The guide','On a phone',[[0,'Every topic'],[1,'One topic'],[2,'One area']].map(([i,t])=>`<a class="ph" href="https://langchain.wonkpedia.com" style="--w:66vw;--ar:390/720"><img loading="lazy" src="media/lcm/${i}.jpg" alt="The LangChain Guide on a phone: ${t}"></a>`),0,60)}</div><div class="rows">${lcRows}</div>`)+
  S('design',say('ai','Product','Design library','Page systems and screens drawn after Apple, Airbnb and Meta, each one a working page. One click copies a design.','https://design.wonkpedia.com')+`<div class="rows">${deRow('Page systems','systems',0,90)}${deRow('Screens','screens',1,120)}</div>`)+
  `<div id="f-de"></div>`+
  S('typesafe',say('de','GitHub','TypeSafe projects','2,453 projects people have built with TypeSafe, sorted by the field each one serves, from code review to games.','https://typesafe.wonkpedia.com')+`<div class="rows">${tsRows}</div>`)+
@@ -178,6 +181,7 @@ document.getElementById('scenes').innerHTML=
  `<div class="fin" id="f-fi"><div class="finhead">${tile('fi',26)}<h2>Fintech</h2></div>`+
  S('companies',`<div class="split" style="--k:${kOf('fi')}"><div>${say('fi','Fintech','Companies',"A study of PhonePe Invest in four parts.",'https://phonepe.wonkpedia.com')}<div class="tabs" id="ppt">${PPT.map((t,i)=>`<button data-i="${i}" aria-pressed="${!i}"><b>${i?i:'·'}</b>${t}</button>`).join('')}</div></div><a class="shot" href="https://phonepe.wonkpedia.com" id="pps" style="aspect-ratio:1440/820">${PPT.map((t,i)=>`<img class="fr${i?'':' on'}" src="media/pp/${i}.jpg" alt="${t}, from the PhonePe study">`).join('')}</a></div><div class="rows phone-only">${row('The study','4 parts',PPT.map((t,i)=>`<a class="ph" href="https://phonepe.wonkpedia.com" style="--w:66vw;--ar:390/720"><img loading="lazy" src="media/ppm/${i}.jpg" alt="${t}"><i>${t}</i></a>`),0,60)}</div>`)+
  S('wealth',`<div class="split"><div>${say('fi','Fintech','Wealth tech','166 stories from The Ken on broking, mutual funds, wealth and payments in India, filtered by company and theme.','https://wealthtech.wonkpedia.com')}<p class="disc">This is a reskin of The Ken. Nothing is reproduced here: every story opens on The Ken's own site, and the headlines and pictures belong to The Ken.</p></div><a class="shot" href="https://wealthtech.wonkpedia.com"><img class="pg" src="media/wt.jpg" alt="The Wealth Tech Library page"></a></div><div class="rows phone-only">${row('The library','166 stories',[0,1,2].map(i=>`<a class="ph" href="https://wealthtech.wonkpedia.com" style="--w:66vw;--ar:390/720"><img loading="lazy" src="media/wtm/${i}.jpg" alt="The Wealth Tech Library on a phone"></a>`),0,60)}</div>`)+`</div>`;
+{const v=document.querySelector('#l-langchain video');PH.addEventListener('change',()=>{if(!PH.matches&&v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;v.play().catch(()=>{})}})}
 {const v=document.querySelector('#l-motion video');PH.addEventListener('change',()=>{if(!PH.matches&&v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;v.play().catch(()=>{})}})}
 // the PhonePe tabs turn on their own every four seconds; a tap picks one and stops the turning
 {let cur=0,auto=setInterval(()=>show((cur+1)%4),4000);const btns=[...document.querySelectorAll('#ppt button')],frs=[...document.querySelectorAll('#pps .fr')];
